@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5CB9V6B37M.studio.alpp.monsite"],
+        "components": [
+          { "/": "/upsite/join/*", "comment": "UpSite paket davet bağlantıları" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UpSite paketine katıl</title>
+<meta property="og:title" content="UpSite paketine davet">
+<meta property="og:description" content="Ekibinizin izlediği sitelere katılmak için dokunun. / Tap to join your team's sites on UpSite.">
+<meta property="og:image" content="https://alpp.studio/upsite/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../logo.png">
+<script>
+  // Anahtar: ?k=XXXX-XXXX-XXXX (tire ve küçük harf fark etmez)
+  var raw = (new URLSearchParams(location.search).get("k") || "").toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, 32);
+  var pretty = raw.replace(/(.{4})(?=.)/g, "$1-");
+  // Safari'de "Aç / Yükle" şeridi; uygulama yüklüyse anahtarı uygulamaya iletir.
+  document.write('<meta name="apple-itunes-app" content="app-id=6830828921, app-argument=' +
+    "https://alpp.studio/upsite/join/?k=" + raw + '">');
+</script>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font: 17px/1.5 -apple-system, system-ui, sans-serif; background: #0B1020; color: #EEF1F8; }
+  main { max-width: 420px; padding: 32px 20px; text-align: center; }
+  img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 30px rgba(91,75,219,.45); }
+  h1 { font-size: 24px; margin: 18px 0 6px; }
+  p { color: #B4BCD0; margin: 6px 0; }
+  .key { font: 700 24px ui-monospace, Menlo, monospace; letter-spacing: 1px; background: #151B2E;
+    border: 1px solid #232B42; border-radius: 14px; padding: 14px; margin: 18px 0; }
+  a.btn { display: block; padding: 15px; border-radius: 14px; font-weight: 700; text-decoration: none; margin: 10px 0; }
+  .primary { background: #5B4BDB; color: #fff; }
+  .secondary { background: #151B2E; color: #EEF1F8; border: 1px solid #232B42; }
+  small { color: #9AA4BC; display: block; margin-top: 16px; }
+  hr { border: 0; border-top: 1px solid #232B42; margin: 26px 0; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../logo.png" alt="UpSite">
+  <h1 data-tr="UpSite paketine davet" data-en="You're invited to an UpSite package"></h1>
+  <p data-tr="Ekibinizin izlediği siteleri görmek ve kesintilerden haberdar olmak için pakete katılın."
+     data-en="Join to see the sites your team monitors and get notified about downtime."></p>
+  <div class="key" id="key"></div>
+  <a class="btn primary" id="open" data-tr="UpSite'ta aç" data-en="Open in UpSite"></a>
+  <a class="btn secondary" href="https://apps.apple.com/app/id6830828921" data-tr="App Store'dan indir" data-en="Download on the App Store"></a>
+  <small data-tr="Uygulamayı yükledikten sonra size gönderilen bağlantıya tekrar dokunun; anahtar otomatik doldurulur. Ya da Ayarlar → Pakete katıl bölümüne anahtarı yazın."
+         data-en="After installing the app, tap the link you received again and the key fills in automatically. Or enter the key in Settings → Join a package."></small>
+</main>
+<script>
+  var en = !/^tr/i.test(navigator.language || "");
+  document.documentElement.lang = en ? "en" : "tr";
+  document.querySelectorAll("[data-tr]").forEach(function (el) { el.textContent = el.getAttribute(en ? "data-en" : "data-tr"); });
+  document.getElementById("key").textContent = pretty || "—";
+  document.getElementById("open").href = "upsite://join?k=" + raw;
+  if (!raw) document.getElementById("open").style.display = "none";
+</script>
+</body>
+</html>
